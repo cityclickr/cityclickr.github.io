@@ -1,0 +1,120 @@
+<link rel="stylesheet" href="/src/styles.css">
+<main>   
+  <script type="module">
+    import { currency, incrementCurrency, render } from "/src/main.js"; 
+    import { visibilityChecks } from "/src/bg.js"; 
+    var admin = document.querySelector("#key"); 
+    admin.addEventListener("click", function () {
+      incrementCurrency(99999);
+      render();
+      visibilityChecks(); 
+    }); 
+  </script> 
+  <span id="key"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.tenor.com%2Fu6CPhCugNf4AAAAj%2Flimbo-keys.gif&f=1&nofb=1&ipt=a7cc02292b517692e42852f1cf967891a8cee329d5086eb0697f505d133df33e&ipo=images" alt="citykey" width="100" height="100" class="center"></span>
+  <div class="center"> 
+    <p><span id="currency">0</span> citykeys</p>
+    <p>keys per second: <span id="kps">0</span> </p> 
+  </div> 
+  <section> 
+    <div class="center container">
+      <button id="click-button">obtenez-vous les cles de la ville</button>
+    </div>
+    <div id="clicker" class="center container">
+      <button id="buy-clicker">unpaid intern - <span id="clickerCost">15</span> citykeys</button>  
+      <p>get an unpaid intern to click for you, earn 0.1 citykeys per second each</p> 
+    </div>
+    <div id="hammer" class="center container">
+      <button id="buy-hammer">hammer - <span id="hammer-cost">100</span> citykeys</button>
+      <p>create better citykeys with your hammer, producing 2 citykeys per second each</p> 
+    </div>
+    <div id="book" class="center container">
+      <div class="center">one time purchase!</div> 
+      <button id="buy-book">book - <span id="hammer-cost">500</span> citykeys</button>
+      <p>an ominous book that awaits opening. it bekons you to buy it.</p> 
+    </div> 
+    <div id="machine" class="center container">
+      <button id="buy-machine">machine - <span id="machine-cost">1000</span> citykeys</button>
+      <p>use advanced machinery to machine finer citykeys! producing 5 citykeys per second each</p> 
+    </div> 
+    <div id="factory" class="center container">
+      <button id="buy-factory">factory - <span id="factory-cost">5000</span> citykeys</button>
+      <p>build vast citykey factories! producing 10 citykeys per second each</p> 
+    </div>
+    <div id="haystack" class="center container">
+      <button id="buy-haystack">haystack - <span id="haystack-cost">10000</span> citykeys</button>
+      <p>a literal haystack. does nothing (maybe...)</p> 
+    </div> 
+    <div id="farmer" class="center container">
+      <button id="buy-farmer">farmer - <span id="farmer-cost">10000</span> citykeys</button>
+      <p>hire farmers to search for citykeys in the haystack, citykeys per second: (farmers + haystack) * 10</p> 
+    </div> 
+    <div id="hacker" class="center container">
+      <button id="buy-hacker">hacker - <span id="hacker-cost">50000</span> citykeys</button>
+      <p>hack into the mainframe for citykeys! produces 100 citykeys per second</p> 
+    </div> 
+    <div id="ai" class="center container">
+      <button id="buy-ai">ai - <span id="ai-cost">100000</span> citykeys</button>
+      <p>purchase ai agents to help your hackers. increases hacker production by 1.2x each</p> 
+    </div> 
+    <div id="casino" class="center container">
+      <button id="buy-casino">casino - <span id="casino-cost">500000</span> citykeys</button>
+      <p>purchase casinos to gamble your citykey production. citykey production per second can be from 50% to 200%, updates every 5 min</p> 
+      <p class="center">each casino improves base odds, as each casino increases the base rate by 5%</p>  
+    </div>
+    <div id="uranium" class="center container">
+      <button id="buy-uranium">uranium mine - <span id="uranium-cost">10000000</span> citykeys</button>
+      <p>you seek to purchase uranium to refine and use in citykeys. produces 10000 citykeys per second</p> 
+    </div>
+    <div id="nuke" class="center container">
+      <button id="buy-nuke">nuclear warhead production plant - <span id="nuke-cost">50000000</span> citykeys</button>
+      <p>using your uranium, you produce nuclear warheads to force global citykey production. produces 100000 citykeys per second</p> 
+    </div>
+     
+    <div id="accelerator" class="center container">
+      <button id="buy-accelerator">particle accelerator - <span id="accelerator-cost">100000000</span> citykeys</button>
+      <p>construct partcile accelerators that instead accelerate your own citykeys. produces 1000000 citykeys per second</p> 
+    </div>
+    <div id="spaceship" class="center container">
+      <button id="buy-spaceship">spaceship - <span id="spaceship-cost">500000000</span> citykeys</button>
+      <p>construct spaceships to invade other planets to take their citykeys. produces 3000000 citykeys per second</p> 
+    </div>  
+    <div id="philosophy" class="center container">
+      <div class="center">one time purchase!</div> 
+      <button id="buy-philosophy">philisophical book - half of your citykeys per second</button>
+      <p>an ancient book filled with knowledge.</p> 
+    </div>
+    <div id="spaceship" class="center container">
+      <button id="buy-spaceship">spaceship - <span id="accelerator-cost">500000000</span> citykeys</button>
+      <p>construct spaceships to invade other planets to take their citykeys. produces 3000000 citykeys per second</p> 
+    </div> 
+  </section> 
+  <section>
+    <div id="finger1" class="left container">
+      <button id="muscular-fingers">muscular fingers - <span>7500</span> citykeys</button>
+      <p>get an additional 50% citykey per click</p> 
+    </div>
+    <div id="eff" class="left container">
+      <button id="efficiency">efficiency - <span>7500</span> citykeys</button>  
+      <p>gain an additional 20% in citykeys per second</p> 
+    </div>
+    <div id="eff2" class="left container">
+      <button id="efficiency2">efficiency II - <span>10000</span> citykeys</button>  
+      <p>gain an additional 30% in citykeys per second</p> 
+    </div> 
+    <div id="thrifty" class="left container">
+      <button id="thrifty">thrifty - <span>10000</span> citykeys</button>  
+      <p>upgrades become 10% cheaper</p> 
+    </div> 
+    <div id="finger2" class="left container">
+      <button id="muscular-fingers2">muscular fingers II - <span>10000</span> citykeys</button>  
+      <p>get an additional 50% citykey per click</p> 
+    </div> 
+    <div id="luck" class="left container">
+      <button id="luck">luck - <span>10000</span> citykeys</button>  
+      <p>on every click, get a 1% chance to boost citykeys per second by 2x for 1 minute. (does not stack)</p> 
+    </div> 
+  </section>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/bg.js"></script>

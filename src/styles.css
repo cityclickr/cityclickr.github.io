@@ -1,0 +1,21 @@
+img.center {
+  display: block;
+  margin: 0 auto;
+}
+
+[hidden] {
+  display: none !important;
+} 
+
+.center {
+  align-items: center; 
+  display: grid; 
+  justify-content: center;
+}
+
+.left {
+  text-align: center; 
+  align-items: left; 
+  display: grid; 
+  justify-content: left;
+}
