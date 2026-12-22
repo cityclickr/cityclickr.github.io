@@ -5,22 +5,22 @@
     import { visibilityChecks } from "/src/bg.js"; 
     var admin = document.querySelector("#key"); 
     admin.addEventListener("click", function () {
-      incrementCurrency(99999);
+      incrementCurrency(9999999999);
       render();
       visibilityChecks(); 
     }); 
   </script> 
-  <span id="key"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.tenor.com%2Fu6CPhCugNf4AAAAj%2Flimbo-keys.gif&f=1&nofb=1&ipt=a7cc02292b517692e42852f1cf967891a8cee329d5086eb0697f505d133df33e&ipo=images" alt="citykey" width="100" height="100" class="center"></span>
+  <span id="key"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.tenor.com%2Fu6CPhCugNf4AAAAj%2Flimbo-keys.gif&f=1&nofb=1&ipt=a7cc02292b517692e42852f1cf967891a8cee329d5086eb0697f505d133df33e&ipo=images" alt="citykey" width="100" height="100" class="center spin" draggable="false"></span>
   <div class="center"> 
     <p><span id="currency">0</span> citykeys</p>
     <p>keys per second: <span id="kps">0</span> </p> 
   </div> 
-  <section> 
-    <div class="center container">
+  <section id="buyMenu"> 
+    <div id="clickButton" class="center container">
       <button id="click-button">obtenez-vous les cles de la ville</button>
     </div>
     <div id="clicker" class="center container">
-      <button id="buy-clicker">unpaid intern - <span id="clickerCost">15</span> citykeys</button>  
+      <button id="buy-clicker">unpaid intern - <span id="clicker-cost">15</span> citykeys</button>  
       <p>get an unpaid intern to click for you, earn 0.1 citykeys per second each</p> 
     </div>
     <div id="hammer" class="center container">
@@ -29,7 +29,7 @@
     </div>
     <div id="book" class="center container">
       <div class="center">one time purchase!</div> 
-      <button id="buy-book">book - <span id="hammer-cost">500</span> citykeys</button>
+      <button id="buy-book">book - <span id="book-cost">500</span> citykeys</button>
       <p>an ominous book that awaits opening. it bekons you to buy it.</p> 
     </div> 
     <div id="machine" class="center container">
@@ -72,7 +72,7 @@
      
     <div id="accelerator" class="center container">
       <button id="buy-accelerator">particle accelerator - <span id="accelerator-cost">100000000</span> citykeys</button>
-      <p>construct partcile accelerators that instead accelerate your own citykeys. produces 1000000 citykeys per second</p> 
+      <p>construct partcile accelerators used accelerate your own citykeys. produces 1000000 citykeys per second</p> 
     </div>
     <div id="spaceship" class="center container">
       <button id="buy-spaceship">spaceship - <span id="spaceship-cost">500000000</span> citykeys</button>
@@ -83,12 +83,12 @@
       <button id="buy-philosophy">philisophical book - half of your citykeys per second</button>
       <p>an ancient book filled with knowledge.</p> 
     </div>
-    <div id="spaceship" class="center container">
-      <button id="buy-spaceship">spaceship - <span id="accelerator-cost">500000000</span> citykeys</button>
-      <p>construct spaceships to invade other planets to take their citykeys. produces 3000000 citykeys per second</p> 
+    <div id="time-machine" class="center container">
+      <button id="buy-time-machine">time machine - <span id="time-machine-cost">1000000000</span> citykeys</button>
+      <p>build a time machine to go collect citykeys from other timelines. produces 5000000 citykeys per second</p> 
     </div> 
   </section> 
-  <section>
+  <section id="upgradeTree">
     <div id="finger1" class="left container">
       <button id="muscular-fingers">muscular fingers - <span>7500</span> citykeys</button>
       <p>get an additional 50% citykey per click</p> 
