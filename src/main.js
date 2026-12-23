@@ -49,11 +49,10 @@ var buyBook = document.querySelector("#book");
 var buySection = document.querySelector("#buyMenu");
 var buyItems = buySection.querySelectorAll(".container");
 
-function buyItem(amount, itemCostVar, incrementK, incrementP, type, spVar) {  
+function buyItem(amount, itemCostVar, incrementK, incrementP, type) {  
   if (type == "sp") {
     if (currency >= amount) { 
-      currency -= amount; 
-      spVar += 1;  
+      currency -= amount;  
       itemCostVar.textContent = (amount * incrementP).toFixed(0);    
     }
   } else {
@@ -85,23 +84,35 @@ function findCostSpan(name, itemCost) {
   } 
 }
 
+//FIXME: the id reference is borked lol oopsie
+function findButton(name, obj, button) { 
+  for (let x = 0; x <= buyItems.length ;x ++) { 
+    if (name == buyItems[x].id) { 
+      button = buyItems[x].obj.querySelector('[id^="buy-"]'); 
+      return button; 
+    }    
+  } 
+}
+
 /* TODO: make the buying system modular pleeease 
 for (let x = 0; x >= buyItems.length; x++) {
 
 }
 */
 
-hammerBuy.addEventListener("click", function () {
-  buyItem(findCost("hammer"), findCostSpan("hammer"), 2, 1.25); 
+console.log(findButton(hammerBuy));
+
+findButton("hammer", hammerBuy).addEventListener("click", function () {
+  buyItem(findCost("hammer"), findCostSpan("hammer"), 2, 1.1); 
   hammerBought = true; 
 });
 
 clickerBuy.addEventListener("click", function () {
-  buyItem(findCost("clicker"), findCostSpan("clicker"), 0.1, 1.25);  
+  buyItem(findCost("clicker"), findCostSpan("clicker"), 0.1, 1.1);  
 });
 
 buyMachineElement.addEventListener("click", function () {
-  buyItem(findCost("machine"), findCostSpan("machine"), 5, 1.25); 
+  buyItem(findCost("machine"), findCostSpan("machine"), 5, 1.1); 
   machineBought = true;
 });
 
@@ -115,32 +126,42 @@ buyBook.addEventListener("click", function () {
 });
 
 buyFactory.addEventListener("click", function () {
-  buyItem(findCost("factory"), findCostSpan("factory"), 10, 1.25); 
+  buyItem(findCost("factory"), findCostSpan("factory"), 10, 1.1); 
   factoryBought = true;
 });
 
+buyHaystack.addEventListener("click", function () {
+  buyItem(findCost("haystack"), findCostSpan("haystack"), 0, 1.1, "sp");  
+  haystackAmount += 1;
+});
+
+buyFarmer.addEventListener("click", function () {
+  buyItem(findCost("farmer"), findCostSpan("farmer"), 0, 1.1, "sp");  
+  farmerAmount += 1
+});
+
 buyUranium.addEventListener("click", function () {
-  buyItem(findCost("uranium"), findCostSpan("uranium"), 10000, 1.25); 
+  buyItem(findCost("uranium"), findCostSpan("uranium"), 10000, 1.1); 
   uraniumBought = true;
 });
 
 buyNuke.addEventListener("click", function () {
-  buyItem(findCost("nuke"), findCostSpan("nuke"), 100000, 1.25); 
+  buyItem(findCost("nuke"), findCostSpan("nuke"), 100000, 1.1); 
   uraniumBought = true;
 });
 
 buySpaceship.addEventListener("click", function () {
-  buyItem(findCost("spaceship"), findCostSpan("spaceship"), 30000000, 1.25); 
+  buyItem(findCost("spaceship"), findCostSpan("spaceship"), 30000000, 1.1); 
   spaceshipBought = true;
 });
 
 buyAccelerator.addEventListener("click", function () {
-  buyItem(findCost("accelerator"), findCostSpan("accelerator"), 1000000, 1.25); 
+  buyItem(findCost("accelerator"), findCostSpan("accelerator"), 1000000, 1.1); 
   acceleratorBought = true;
 });
 
 buyTimeMachine.addEventListener("click", function () {
-  buyItem(findCost("time-machine"), findCostSpan("time-machine"), 5000000, 1.25); 
+  buyItem(findCost("time-machine"), findCostSpan("time-machine"), 5000000, 1.1); 
   timeMachineBought = true;
 });
 
