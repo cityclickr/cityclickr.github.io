@@ -26,6 +26,7 @@ var philosophy = document.querySelector("#philosophy");
 
 export var kpsFromHacker = 0; 
 export var kpsFromFarmer = 0;
+export var kpsFromCasino = 0;
 
 import { currency, kps , incrementCurrency, incrementKPS, render, 
   hammerBought, machineBought, bookBought, factoryBought, haystackAmount, farmerAmount, hackerAmount, AiAmount, 
@@ -44,10 +45,10 @@ export function visibilityChecks() {
     visibleClickerBuy(); 
   } if (!machineBought) {
     visibleMachineBuy();
-  } if (farmerAmount <= 0) {
-    visibleFarmerBuy();
   } if (haystackAmount <= 0) {
     visibleHaystackBuy();
+  } if (farmerAmount <= 0) {
+    visibleFarmerBuy();
   } if (hackerAmount <= 0) {
     visibleHackerBuy();
   } if (casinoAmount <= 0) {
@@ -59,11 +60,20 @@ export function visibilityChecks() {
   } 
 }
 
+export function updateCasinoKPS(num) {
+  kpsFromCasino = num;
+}
+
+export function changeCasinoRate(casinoRate) {
+  casinoRate = Number((Math.random() * 1000) * casinoAmount); 
+  return casinoRate; 
+}
+
 function calc() {
-  kpsFromHacker = (hackerAmount * 100) * 1.2;  
-  kpsFromFarmer = (haystackAmount + farmerAmount) * 10; 
-  incrementKPS(kpsFromFarmer + kpsFromHacker); 
-  incrementCurrency(kps / 2); 
+  kpsFromHacker = Number((hackerAmount * 100) * (((AiAmount / 1)) * 1.2));  
+  kpsFromFarmer = (haystackAmount + farmerAmount) * 10;   
+  incrementCurrency(kpsFromHacker + kpsFromFarmer + kpsFromCasino/ 2); 
+  incrementCurrency(kps / 2);  
 }
 
 function visibleClickerBuy() {  
@@ -156,6 +166,10 @@ function visibleSpaceshipBuy() {
 
 //TODO: add special calcs for farmer / haystack, and also for hacker / ai :)
 
+setInterval(() => {
+  casinoRate = changeCasinoRate();
+},
+ 300000);
 
 setInterval(() => {
   calc();

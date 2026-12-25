@@ -5,7 +5,7 @@
     import { visibilityChecks } from "/src/bg.js"; 
     var admin = document.querySelector("#key"); 
     admin.addEventListener("click", function () {
-      incrementCurrency(9999999999);
+      incrementCurrency(1);
       render();
       visibilityChecks(); 
     }); 
@@ -58,8 +58,7 @@
     </div> 
     <div id="casino" class="center container">
       <button id="buy-casino">casino - <span id="casino-cost">500000</span> citykeys</button>
-      <p>purchase casinos to gamble your citykey production. citykey production per second can be from 50% to 200%, updates every 5 min</p> 
-      <p class="center">each casino improves base odds, as each casino increases the base rate by 5%</p>  
+      <p>purchase casinos to gamble for citykeys. casinos can produce up to 1000 citykeys per second each. rates change every 5m</p>  
     </div>
     <div id="uranium" class="center container">
       <button id="buy-uranium">uranium mine - <span id="uranium-cost">10000000</span> citykeys</button>
