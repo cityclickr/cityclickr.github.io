@@ -25,7 +25,7 @@ export function incrementKPS(num) {
   kps += num;
 }
 
-import { visibilityChecks } from "/src/bg.js";
+import { visibilityChecks, kpsFromHacker, kpsFromFarmer, kpsFromCasino, changeCasinoRate, updateCasinoKPS } from "/src/bg.js";
 
 var currencyDisplay = document.querySelector("#currency");
 var clickButton = document.querySelector("#clickButton");
@@ -49,11 +49,10 @@ var buyBook = document.querySelector("#book");
 var buySection = document.querySelector("#buyMenu");
 var buyItems = buySection.querySelectorAll(".container");
 
-function buyItem(amount, itemCostVar, incrementK, incrementP, type, spVar) {  
+function buyItem(amount, itemCostVar, incrementK, incrementP, type) {  
   if (type == "sp") {
     if (currency >= amount) { 
-      currency -= amount; 
-      spVar += 1;  
+      currency -= amount;  
       itemCostVar.textContent = (amount * incrementP).toFixed(0);    
     }
   } else {
@@ -85,27 +84,36 @@ function findCostSpan(name, itemCost) {
   } 
 }
 
+function findButton(name, button) { 
+  for (let x = 0; x <= buyItems.length ;x ++) { 
+    if (name == buyItems[x].id) { 
+      button = buyItems[x].querySelector('[id^="buy-"]'); 
+      return button; 
+    }    
+  } 
+}
+
 /* TODO: make the buying system modular pleeease 
 for (let x = 0; x >= buyItems.length; x++) {
 
 }
 */
 
-hammerBuy.addEventListener("click", function () {
-  buyItem(findCost("hammer"), findCostSpan("hammer"), 2, 1.25); 
+findButton("hammer").addEventListener("click", function () {
+  buyItem(findCost("hammer"), findCostSpan("hammer"), 2, 1.1); 
   hammerBought = true; 
 });
 
-clickerBuy.addEventListener("click", function () {
-  buyItem(findCost("clicker"), findCostSpan("clicker"), 0.1, 1.25);  
+findButton("clicker").addEventListener("click", function () {
+  buyItem(findCost("clicker"), findCostSpan("clicker"), 0.1, 1.1);  
 });
 
-buyMachineElement.addEventListener("click", function () {
-  buyItem(findCost("machine"), findCostSpan("machine"), 5, 1.25); 
+findButton("machine").addEventListener("click", function () {
+  buyItem(findCost("machine"), findCostSpan("machine"), 5, 1.1); 
   machineBought = true;
 });
 
-buyBook.addEventListener("click", function () { 
+findButton("book").addEventListener("click", function () { 
   if (currency >= findCost("book")) {
     bookBought = true; 
     currency -= findCost("book"); 
@@ -114,39 +122,56 @@ buyBook.addEventListener("click", function () {
   visibilityChecks();
 });
 
-buyFactory.addEventListener("click", function () {
-  buyItem(findCost("factory"), findCostSpan("factory"), 10, 1.25); 
+findButton("factory").addEventListener("click", function () {
+  buyItem(findCost("factory"), findCostSpan("factory"), 10, 1.1); 
   factoryBought = true;
 });
 
-buyUranium.addEventListener("click", function () {
-  buyItem(findCost("uranium"), findCostSpan("uranium"), 10000, 1.25); 
+findButton("haystack").addEventListener("click", function () {
+  buyItem(findCost("haystack"), findCostSpan("haystack"), 0, 1.1, "sp");  
+  haystackAmount += 1;
+});
+
+findButton("farmer").addEventListener("click", function () {
+  buyItem(findCost("farmer"), findCostSpan("farmer"), 0, 1.1, "sp");  
+  farmerAmount += 1;
+});
+
+findButton("casino").addEventListener("click", function () {
+  buyItem(findCost("casino"), findCostSpan("casino"), 0, 1.1, "sp");  
+  casinoAmount += 1;
+  updateCasinoKPS(changeCasinoRate()); 
+});
+
+findButton("uranium").addEventListener("click", function () {
+  buyItem(findCost("uranium"), findCostSpan("uranium"), 10000, 1.1); 
   uraniumBought = true;
 });
 
-buyNuke.addEventListener("click", function () {
-  buyItem(findCost("nuke"), findCostSpan("nuke"), 100000, 1.25); 
+findButton("nuke").addEventListener("click", function () {
+  buyItem(findCost("nuke"), findCostSpan("nuke"), 100000, 1.1); 
   uraniumBought = true;
 });
 
-buySpaceship.addEventListener("click", function () {
-  buyItem(findCost("spaceship"), findCostSpan("spaceship"), 30000000, 1.25); 
+findButton("spaceship").addEventListener("click", function () {
+  buyItem(findCost("spaceship"), findCostSpan("spaceship"), 30000000, 1.1); 
   spaceshipBought = true;
 });
 
-buyAccelerator.addEventListener("click", function () {
-  buyItem(findCost("accelerator"), findCostSpan("accelerator"), 1000000, 1.25); 
+findButton("accelerator").addEventListener("click", function () {
+  buyItem(findCost("accelerator"), findCostSpan("accelerator"), 1000000, 1.1); 
   acceleratorBought = true;
 });
 
-buyTimeMachine.addEventListener("click", function () {
-  buyItem(findCost("time-machine"), findCostSpan("time-machine"), 5000000, 1.25); 
+findButton("time-machine").addEventListener("click", function () {
+  buyItem(findCost("time-machine"), findCostSpan("time-machine"), 5000000, 1.1); 
   timeMachineBought = true;
 });
 
 export function render() {
     currencyDisplay.textContent = String(Math.trunc(currency));
-    keysPerSec.textContent = kps.toFixed(1); 
+    keysPerSec.textContent = (kps + kpsFromHacker + kpsFromFarmer + kpsFromCasino).toFixed(1); 
+    visibilityChecks();
 }
 
 clickButton.addEventListener("click", function () {
