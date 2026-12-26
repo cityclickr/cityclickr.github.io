@@ -28,7 +28,7 @@ export function incrementKPS(num) {
 import { visibilityChecks, kpsFromHacker, kpsFromFarmer, kpsFromCasino, changeCasinoRate, updateCasinoKPS } from "/src/bg.js";
 
 var currencyDisplay = document.querySelector("#currency");
-var clickButton = document.querySelector("#clickButton");
+var clickButton = document.querySelector("#citykey");
 var keysPerSec = document.querySelector("#kps");
 var clickerBuy = document.querySelector("#clicker");
 var hammerBuy = document.querySelector("#hammer");
@@ -135,6 +135,16 @@ findButton("haystack").addEventListener("click", function () {
 findButton("farmer").addEventListener("click", function () {
   buyItem(findCost("farmer"), findCostSpan("farmer"), 0, 1.1, "sp");  
   farmerAmount += 1;
+});
+
+findButton("hacker").addEventListener("click", function () {
+  buyItem(findCost("hacker"), findCostSpan("hacker"), 0, 1.1, "sp");  
+  hackerAmount += 1;
+});
+
+findButton("ai").addEventListener("click", function () {
+  buyItem(findCost("ai"), findCostSpan("ai"), 0, 1.1, "sp");  
+  AiAmount += 1;
 });
 
 findButton("casino").addEventListener("click", function () {
