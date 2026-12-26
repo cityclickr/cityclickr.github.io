@@ -28,8 +28,6 @@ export var kpsFromHacker = 0;
 export var kpsFromFarmer = 0;
 export var kpsFromCasino = 0;
 
-visibilityChecks();
-
 import { currency, kps , incrementCurrency, incrementKPS, render, 
   hammerBought, machineBought, bookBought, factoryBought, haystackAmount, farmerAmount, hackerAmount, AiAmount, 
   uraniumBought, casinoAmount, nukeBought, acceleratorBought, spaceshipBought, timeMachineBought} from "./main.js";

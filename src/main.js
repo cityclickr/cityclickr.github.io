@@ -186,8 +186,7 @@ export function render() {
 
 clickButton.addEventListener("click", function () {
     currency++; //TODO: update this with click strength updrades later
-    render();
-  visibilityChecks();
+    render(); 
 });
 
 
