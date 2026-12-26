@@ -26,6 +26,27 @@ export function incrementKPS(num) {
 }
 
 import { visibilityChecks, kpsFromHacker, kpsFromFarmer, kpsFromCasino, changeCasinoRate, updateCasinoKPS } from "/src/bg.js";
+import { saveVar, saveData, getData } from "/src/save.js";
+
+
+/*if (!window.localStorage.getItem("isExecuted")) {
+  saveData(0, 0.0, false, false, false, 0,
+  0, 0, 0, 0, false, false, false);
+  window.localStorage.setItem("isExecuted", true);
+} else {
+  currency = Number(getData("currency"));      
+  kps = Number(getData("kps")); 
+  hammerBought = getData("hammerBought") == true;
+  machineBought = getData("machineBought") == true;
+  bookBought = getData("bookBought") == true;
+  haystackAmount = Number(getData("haystackAmount"));
+  farmerAmount = Number(getData("farmerAmount"));
+  hackerAmount = Number(getData("hackerAmount"));
+  AiAmount = Number(getData("AiAmount"));
+  acceleratorBought = getData("accelerator") == true; 
+  timeMachineBought = getData("timeMachineBought") == true;
+  spaceshipBought = getData("spaceshipBought") == true;
+}*/
 
 var currencyDisplay = document.querySelector("#currency");
 var clickButton = document.querySelector("#citykey");
@@ -92,12 +113,6 @@ function findButton(name, button) {
     }    
   } 
 }
-
-/* TODO: make the buying system modular pleeease 
-for (let x = 0; x >= buyItems.length; x++) {
-
-}
-*/
 
 findButton("hammer").addEventListener("click", function () {
   buyItem(findCost("hammer"), findCostSpan("hammer"), 2, 1.1); 
@@ -180,7 +195,7 @@ findButton("time-machine").addEventListener("click", function () {
 
 export function render() {
     currencyDisplay.textContent = String(Math.trunc(currency));
-    keysPerSec.textContent = (kps + kpsFromHacker + kpsFromFarmer + kpsFromCasino).toFixed(1); 
+    keysPerSec.textContent = Number(kps + kpsFromHacker + kpsFromFarmer + kpsFromCasino).toFixed(1); 
     visibilityChecks();
 }
 

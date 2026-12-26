@@ -33,7 +33,6 @@ import { currency, kps , incrementCurrency, incrementKPS, render,
   uraniumBought, casinoAmount, nukeBought, acceleratorBought, spaceshipBought, timeMachineBought} from "./main.js";
 import { saveVar, saveData, getData } from "/src/save.js";
 
-
 export function visibilityChecks() {      
   philosophy.style.display = "none"; 
   visibleBookBuy(); 
@@ -166,5 +165,8 @@ setInterval(() => {
   calc();
   render(); 
   visibilityChecks();
+  /*saveData(currency, kps, hammerBought, machineBought, bookBought, haystackAmount,
+  farmerAmount, hackerAmount, AiAmount, casinoAmount, acceleratorBought, timeMachineBought, spaceshipBought)
+  */
 }, 
   500);
