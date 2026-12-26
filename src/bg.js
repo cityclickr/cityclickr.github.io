@@ -4,7 +4,7 @@ var keysPerSec = document.querySelector("#kps");
 var clickerBuy = document.querySelector("#buy-clicker"); 
 
 var currencyDisplay = document.querySelector("#currency");
-var clickButton = document.querySelector("#click-button");
+var clickButton = document.querySelector("#citykey");
 var keysPerSec = document.querySelector("#kps");
 var clickerBuy = document.querySelector("#clicker");
 var hammerBuy = document.querySelector("#hammer");
@@ -31,6 +31,8 @@ export var kpsFromCasino = 0;
 import { currency, kps , incrementCurrency, incrementKPS, render, 
   hammerBought, machineBought, bookBought, factoryBought, haystackAmount, farmerAmount, hackerAmount, AiAmount, 
   uraniumBought, casinoAmount, nukeBought, acceleratorBought, spaceshipBought, timeMachineBought} from "./main.js";
+import { saveVar, saveData, getData } from "/src/save.js";
+
 
 export function visibilityChecks() {      
   philosophy.style.display = "none"; 
@@ -40,39 +42,30 @@ export function visibilityChecks() {
   } else {
     upgradeTree.style.display = "none";
   } 
-  
-  if (kps <= 0.1) {
-    visibleClickerBuy(); 
-  } if (!machineBought) {
-    visibleMachineBuy();
-  } if (haystackAmount <= 0) {
-    visibleHaystackBuy();
-  } if (farmerAmount <= 0) {
-    visibleFarmerBuy();
-  } if (hackerAmount <= 0) {
-    visibleHackerBuy();
-  } if (casinoAmount <= 0) {
-    visibleCasinoBuy();
-  } if (!nukeBought) {
-    visibleNukeBuy();  
-  } if (!spaceshipBought) {
-    visibleSpaceshipBuy();
-  } 
+   
+  visibleClickerBuy();  
+  visibleMachineBuy(); 
+  visibleHaystackBuy(); 
+  visibleFarmerBuy(); 
+  visibleHackerBuy(); 
+  visibleCasinoBuy(); 
+  visibleNukeBuy();   
+  visibleSpaceshipBuy(); 
 }
 
 export function updateCasinoKPS(num) {
   kpsFromCasino = num;
 }
 
-export function changeCasinoRate(casinoRate) {
-  casinoRate = Number((Math.random() * 1000) * casinoAmount); 
-  return casinoRate; 
+export function changeCasinoRate(casinoOutput) {
+  casinoOutput = Number((Math.random() * 1000) * casinoAmount); 
+  return casinoOutput; 
 }
 
 function calc() {
-  kpsFromHacker = Number((hackerAmount * 100) * (((AiAmount / 1)) * 1.2));  
+  kpsFromHacker = Number((hackerAmount * 100) * (AiAmount * 1.2) + (hackerAmount / 1) * 100);  
   kpsFromFarmer = (haystackAmount + farmerAmount) * 10;   
-  incrementCurrency(kpsFromHacker + kpsFromFarmer + kpsFromCasino/ 2); 
+  incrementCurrency((kpsFromHacker + kpsFromFarmer + kpsFromCasino)/ 2); 
   incrementCurrency(kps / 2);  
 }
 
@@ -87,7 +80,7 @@ function visibleClickerBuy() {
 }
 
 function visibleMachineBuy() {
-  if (currency >= 800) { 
+  if (currency >= 800 || machineBought || factoryBought) { 
     buyMachineElement.style.display = "grid"; 
     buyFactory.style.display = "grid"; 
   } else { 
@@ -107,7 +100,7 @@ function visibleBookBuy() {
 }
 
 function visibleHaystackBuy() {
-  if (currency >= 8000) { 
+  if (currency >= 8000 || haystackAmount >= 1) { 
     buyHaystack.style.display = "grid"; 
   } else { 
     buyHaystack.style.display = "none";
@@ -123,7 +116,7 @@ function visibleFarmerBuy() {
 }
 
 function visibleHackerBuy() {
-  if (currency >= 25000) { 
+  if (currency >= 25000 || hackerAmount >= 1 || AiAmount >= 1) { 
     buyHacker.style.display = "grid"; 
     buyAI.style.display = "grid"; 
   } else { 
@@ -133,7 +126,7 @@ function visibleHackerBuy() {
 }
 
 function visibleCasinoBuy() {
-  if (currency >= 300000) { 
+  if (currency >= 300000 || casinoAmount >= 1 || uraniumBought) { 
     buyCasino.style.display = "grid"; 
     buyUranium.style.display = "grid"; 
   } else { 
@@ -143,7 +136,7 @@ function visibleCasinoBuy() {
 }
 
 function visibleNukeBuy() {
-  if (currency >= 25000000 ) { 
+  if (currency >= 25000000 || nukeBought || acceleratorBought) { 
     if (uraniumBought) {
       buyNuke.style.display = "grid";
     }  
@@ -155,7 +148,7 @@ function visibleNukeBuy() {
 }
 
 function visibleSpaceshipBuy() {
-  if (currency >= 50000000) { 
+  if (currency >= 50000000 || timeMachineBought || spaceshipBought) { 
     buyTimeMachine.style.display = "grid"; 
     buySpaceship.style.display = "grid"; 
   } else { 
@@ -164,8 +157,6 @@ function visibleSpaceshipBuy() {
   } 
 }
 
-//TODO: add special calcs for farmer / haystack, and also for hacker / ai :)
-
 setInterval(() => {
   casinoRate = changeCasinoRate();
 },
@@ -173,6 +164,6 @@ setInterval(() => {
 
 setInterval(() => {
   calc();
-  render();
+  render(); 
 }, 
   500);

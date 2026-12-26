@@ -1,24 +1,25 @@
 <link rel="stylesheet" href="/src/styles.css">
+<head>
+  <title>cityclickr</title>
+  <link rel="icon" type="image/x-icon" href="/assets/limbo-keys-3183000086.ico">
+</head>
 <main>   
   <script type="module">
     import { currency, incrementCurrency, render } from "/src/main.js"; 
     import { visibilityChecks } from "/src/bg.js"; 
     var admin = document.querySelector("#key"); 
     admin.addEventListener("click", function () {
-      incrementCurrency(1);
+      incrementCurrency(0);   
       render();
       visibilityChecks(); 
     }); 
   </script> 
-  <span id="key"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.tenor.com%2Fu6CPhCugNf4AAAAj%2Flimbo-keys.gif&f=1&nofb=1&ipt=a7cc02292b517692e42852f1cf967891a8cee329d5086eb0697f505d133df33e&ipo=images" alt="citykey" width="100" height="100" class="center spin" draggable="false"></span>
+  <span id="key"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.tenor.com%2Fu6CPhCugNf4AAAAj%2Flimbo-keys.gif&f=1&nofb=1&ipt=a7cc02292b517692e42852f1cf967891a8cee329d5086eb0697f505d133df33e&ipo=images" id="citykey" alt="citykey" width="100" height="100" class="center spin" draggable="false"></span>
   <div class="center"> 
     <p><span id="currency">0</span> citykeys</p>
     <p>keys per second: <span id="kps">0</span> </p> 
   </div> 
-  <section id="buyMenu"> 
-    <div id="clickButton" class="center container">
-      <button id="click-button">obtenez-vous les cles de la ville</button>
-    </div>
+  <section id="buyMenu">  
     <div id="clicker" class="center container">
       <button id="buy-clicker">unpaid intern - <span id="clicker-cost">10</span> citykeys</button>  
       <p>get an unpaid intern to click for you, earn 0.1 citykeys per second each</p> 
@@ -117,3 +118,4 @@
 
 <script type="module" src="/src/main.js"></script>
 <script type="module" src="/src/bg.js"></script>
+<script type="module" src="/src/save.js"></script>
