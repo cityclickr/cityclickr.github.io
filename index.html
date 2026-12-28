@@ -9,7 +9,7 @@
     import { visibilityChecks } from "/src/bg.js"; 
     var admin = document.querySelector("#key"); 
     admin.addEventListener("click", function () {
-      incrementCurrency(0);   
+      incrementCurrency(10000000000);   
       render();
       visibilityChecks(); 
     }); 
@@ -47,7 +47,7 @@
     </div> 
     <div id="farmer" class="center container">
       <button id="buy-farmer">farmer - <span id="farmer-cost">10000</span> citykeys</button>
-      <p>hire farmers to search for citykeys in the haystack, citykeys per second: (farmers + haystack) * 10</p> 
+      <p>hire farmers to search for citykeys in the haystack, citykeys per second: (farmers + haystack) * 35</p> 
     </div> 
     <div id="hacker" class="center container">
       <button id="buy-hacker">hacker - <span id="hacker-cost">50000</span> citykeys</button>
@@ -61,15 +61,18 @@
       <button id="buy-casino">casino - <span id="casino-cost">500000</span> citykeys</button>
       <p>purchase casinos to gamble for citykeys. casinos can produce up to 1000 citykeys per second each. rates change every 5m</p>  
     </div>
+    <div id="city" class="center container">
+      <button id="buy-city">city - <span id="city-cost">1000000</span> citykeys</button>
+      <p>employ a whole city to work and produce citykeys for you. produces 1000 citykeys per second</p> 
+    </div> 
     <div id="uranium" class="center container">
       <button id="buy-uranium">uranium mine - <span id="uranium-cost">10000000</span> citykeys</button>
-      <p>you seek to purchase uranium to refine and use in citykeys. produces 10000 citykeys per second</p> 
+      <p>you seek to purchase uranium to refine and use in citykeys. produces 100000 citykeys per second</p> 
     </div>
     <div id="nuke" class="center container">
       <button id="buy-nuke">nuclear warhead production plant - <span id="nuke-cost">50000000</span> citykeys</button>
       <p>using your uranium, you produce nuclear warheads to force global citykey production. produces 100000 citykeys per second</p> 
-    </div>
-     
+    </div> 
     <div id="accelerator" class="center container">
       <button id="buy-accelerator">particle accelerator - <span id="accelerator-cost">100000000</span> citykeys</button>
       <p>construct partcile accelerators used accelerate your own citykeys. produces 1000000 citykeys per second</p> 
@@ -119,3 +122,4 @@
 <script type="module" src="/src/main.js"></script>
 <script type="module" src="/src/bg.js"></script>
 <script type="module" src="/src/save.js"></script>
+<script type="module" src="/src/upgrade-tree.js"</script>

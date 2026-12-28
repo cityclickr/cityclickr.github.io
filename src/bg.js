@@ -17,6 +17,7 @@ var buyFarmer = document.querySelector("#farmer");
 var buyHacker = document.querySelector("#hacker");
 var buyAI = document.querySelector("#ai");
 var buyCasino = document.querySelector("#casino");
+var buyCity = document.querySelector("#city");
 var buyUranium = document.querySelector("#uranium");
 var buyNuke = document.querySelector("#nuke");
 var buyAccelerator = document.querySelector("#accelerator");
@@ -28,9 +29,10 @@ export var kpsFromHacker = 0;
 export var kpsFromFarmer = 0;
 export var kpsFromCasino = 0;
 
-import { currency, kps , incrementCurrency, incrementKPS, render, 
-  hammerBought, machineBought, bookBought, factoryBought, haystackAmount, farmerAmount, hackerAmount, AiAmount, 
-  uraniumBought, casinoAmount, nukeBought, acceleratorBought, spaceshipBought, timeMachineBought} from "./main.js";
+import { currency, kps, incrementCurrency, incrementKPS, render,
+  clickerAmount, hammerAmount, machineAmount, bookBought, factoryAmount, haystackAmount, farmerAmount, hackerAmount, AiAmount,
+  uraniumAmount, casinoAmount, cityAmount, nukeAmount, acceleratorAmount, spaceshipAmount, timeMachineAmount } from "/src/main.js";
+
 import { saveVar, saveData, getData } from "/src/save.js";
 
 export function visibilityChecks() {      
@@ -48,6 +50,7 @@ export function visibilityChecks() {
   visibleFarmerBuy(); 
   visibleHackerBuy(); 
   visibleCasinoBuy(); 
+  visibleCityBuy(); 
   visibleNukeBuy();   
   visibleSpaceshipBuy(); 
 }
@@ -63,13 +66,13 @@ export function changeCasinoRate(casinoOutput) {
 
 function calc() {
   kpsFromHacker = Number((hackerAmount * 100) * (AiAmount * 1.2) + (hackerAmount / 1) * 100);  
-  kpsFromFarmer = (haystackAmount + farmerAmount) * 10;   
+  kpsFromFarmer = 35 * (farmerAmount + haystackAmount);   
   incrementCurrency((kpsFromHacker + kpsFromFarmer + kpsFromCasino)/ 2); 
   incrementCurrency(kps / 2);  
 }
 
 function visibleClickerBuy() {  
-  if (currency >= 10 || kps >= 0.1) { 
+  if (currency >= 10 || clickerAmount >= 1) { 
     clickerBuy.style.display = "grid"; 
     hammerBuy.style.display = "grid"; 
   } else { 
@@ -79,7 +82,7 @@ function visibleClickerBuy() {
 }
 
 function visibleMachineBuy() {
-  if (currency >= 800 || machineBought || factoryBought) { 
+  if (currency >= 800 || machineAmount >= 1 || factoryAmount >= 1) { 
     buyMachineElement.style.display = "grid"; 
     buyFactory.style.display = "grid"; 
   } else { 
@@ -125,7 +128,7 @@ function visibleHackerBuy() {
 }
 
 function visibleCasinoBuy() {
-  if (currency >= 300000 || casinoAmount >= 1 || uraniumBought) { 
+  if (currency >= 300000 || casinoAmount >= 1 || uraniumAmount >= 1) { 
     buyCasino.style.display = "grid"; 
     buyUranium.style.display = "grid"; 
   } else { 
@@ -134,9 +137,17 @@ function visibleCasinoBuy() {
   } 
 }
 
+function visibleCityBuy() {
+  if (currency >= 800000) { 
+    buyCity.style.display = "grid";  
+  } else { 
+    buyCity.style.display = "none"; 
+  } 
+}
+
 function visibleNukeBuy() {
-  if (currency >= 25000000 || nukeBought || acceleratorBought) { 
-    if (uraniumBought) {
+  if (currency >= 25000000 || nukeAmount >= 1 || acceleratorAmount >= 1) { 
+    if (uraniumAmount >= 1) {
       buyNuke.style.display = "grid";
     }  
     buyAccelerator.style.display = "grid"; 
@@ -147,7 +158,7 @@ function visibleNukeBuy() {
 }
 
 function visibleSpaceshipBuy() {
-  if (currency >= 50000000 || timeMachineBought || spaceshipBought) { 
+  if (currency >= 50000000 || timeMachineAmount >= 1 || spaceshipAmount >= 1) { 
     buyTimeMachine.style.display = "grid"; 
     buySpaceship.style.display = "grid"; 
   } else { 
@@ -157,7 +168,7 @@ function visibleSpaceshipBuy() {
 }
 
 setInterval(() => {
-  casinoRate = changeCasinoRate();
+ changeCasinoRate(changeCasinoRate) 
 },
  300000);
 
@@ -165,8 +176,7 @@ setInterval(() => {
   calc();
   render(); 
   visibilityChecks();
-  /*saveData(currency, kps, hammerBought, machineBought, bookBought, haystackAmount,
-  farmerAmount, hackerAmount, AiAmount, casinoAmount, acceleratorBought, timeMachineBought, spaceshipBought)
-  */
+  saveData(currency, kps, hammerAmount, machineAmount, bookBought, haystackAmount,
+  farmerAmount, hackerAmount, AiAmount, casinoAmount, cityAmount, acceleratorAmount, timeMachineAmount, spaceshipAmount)
 }, 
   500);

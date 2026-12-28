@@ -8,22 +8,24 @@ export function saveVar(name, value) {
   } 
 }
 
-export function saveData(keys, KPS, hammerBought, machineBought, bookBought, haystackAmount,
-  farmerAmount, hackerAmount, AiAmount, casinoAmount, acceleratorBought, timeMachineBought, spaceshipBought) {
+export function saveData(keys, KPS, hammerAmount, machineAmount, bookBought, haystackAmount,
+  farmerAmount, hackerAmount, AiAmount, casinoAmount, cityAmount, acceleratorAmount, timeMachineAmount, spaceshipAmount) {
   localStorage.setItem("currency", keys);
   localStorage.setItem("kps", KPS);
-  localStorage.setItem("hammerBought", hammerBought);
-  localStorage.setItem("machineBought", machineBought);
+  localStorage.setItem("hammerAmount", hammerAmount);
+  localStorage.setItem("machineAmount", machineAmount);
   localStorage.setItem("bookBought", bookBought);
   localStorage.setItem("haystackAmount", haystackAmount);
   localStorage.setItem("farmerAmount", farmerAmount);
   localStorage.setItem("hackerAmount", hackerAmount);
   localStorage.setItem("AiAmount", AiAmount);
   localStorage.setItem("casinoAmount", casinoAmount);
-  localStorage.setItem("acceleratorBought", acceleratorBought);
-  localStorage.setItem("timeMachineBought", timeMachineBought);
-  localStorage.setItem("spaceshipBought", spaceshipBought);
+  localStorage.setItem("cityAmount", cityAmount);
+  localStorage.setItem("acceleratorAmount", acceleratorAmount);
+  localStorage.setItem("timeMachineAmount", timeMachineAmount);
+  localStorage.setItem("spaceshipAmount", spaceshipAmount);
 }
+
 
 export function getData(name, output) {
   output = localStorage.getItem(name); 
